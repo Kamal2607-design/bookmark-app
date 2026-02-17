@@ -3,14 +3,17 @@
 import { supabase } from "../lib/supabaseClient";
 
 export default function LoginButton() {
-  const handleLogin = async () => {
-    await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: "http://localhost:3000",
-      },
-    });
-  };
+const handleLogin = async () => {
+  await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo:
+        process.env.NODE_ENV === "production"
+          ? "https://bookmark-app-puce.vercel.app"
+          : "http://localhost:3000",
+    },
+  });
+};
 
   return (
     <button
