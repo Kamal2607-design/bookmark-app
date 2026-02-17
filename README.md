@@ -34,3 +34,12 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Confusion i faced 
+Got Confused Inititally when reading the Documentation of Supabase as it acts a OAUth Provider itself, Untill i see it has Providers such as Google, Azure, BitBucket and more, 
+
+# What i Learnt
+Using Supabase we can maintain DB,act as Backend as well and manage RLS(Row Level Security) so user can only see their records
+It also allows realtime updates using PostgreSQL replication which helps in instant update though in different tabs
+
+# deployed in Vercel

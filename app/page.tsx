@@ -7,6 +7,7 @@ import LoginButton from "../app/components/loginButton";
 import LogoutButton from "../app/components/logoutButton";
 import BookmarkForm from "../app/components/bookmarkForm";
 import BookmarkList from "../app/components/bookmarkList";
+import Header from "../app/components/header";
 
 export default function Home() {
   const [user, setUser] = useState<any>(null);
@@ -30,23 +31,26 @@ export default function Home() {
     setUser(data.user);
   };
 
-  return (
-    <main className="flex flex-col items-center mt-10 gap-4">
-      <h1 className="text-3xl font-bold">Bookmark App</h1>
+return (
+  <>
+    {user ? (
+      <>
+        <Header user={user} />
 
-      {user ? (
-        <>
-          <p>Welcome, {user.email}</p>
-
-          <LogoutButton />
+        <main className="max-w-2xl mx-auto mt-6 px-4">
 
           <BookmarkForm user={user} />
 
           <BookmarkList user={user} />
-        </>
-      ) : (
+
+        </main>
+      </>
+    ) : (
+      <main className="flex items-center justify-center h-screen">
         <LoginButton />
-      )}
-    </main>
-  );
+      </main>
+    )}
+  </>
+);
+
 }

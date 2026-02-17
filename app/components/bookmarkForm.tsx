@@ -34,30 +34,35 @@ const addBookmark = async () => {
 };
 
 
-  return (
-    <div className="flex gap-2">
+return (
+  <div className="bg-white p-4 rounded-lg shadow w-full">
+    <h2 className="font-semibold mb-3">Add Bookmark</h2>
+
+    <div className="flex flex-col gap-2">
       <input
         type="text"
-        placeholder="Title"
+        placeholder="Bookmark title"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
-        className="border px-2 py-1"
+        className="border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
       />
 
       <input
         type="text"
-        placeholder="URL"
+        placeholder="https://example.com"
         value={url}
         onChange={(e) => setUrl(e.target.value)}
-        className="border px-2 py-1"
+        className="border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
       />
 
       <button
         onClick={addBookmark}
-        className="bg-green-600 text-white px-3 py-1 rounded"
+        className="bg-blue-600 hover:bg-blue-700 text-white py-2 rounded transition"
       >
-        Add
+        Add Bookmark
       </button>
     </div>
-  );
+  </div>
+);
+
 }
